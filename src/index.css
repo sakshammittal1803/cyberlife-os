@@ -1,0 +1,152 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Cyberlife OS Design System - Dark Cyberpunk Theme
+All colors MUST be HSL for proper theming.
+*/
+
+@layer base {
+  :root {
+    /* Core Cyberpunk Colors */
+    --background: 210 15% 9%;  /* Deep dark blue-black */
+    --foreground: 195 100% 85%; /* Bright cyan-white */
+
+    --card: 210 20% 11%; /* Slightly lighter than background */
+    --card-foreground: 195 100% 85%;
+
+    --popover: 210 25% 8%; /* Darker for popover depth */
+    --popover-foreground: 195 100% 85%;
+
+    /* Primary - Electric Blue Accent */
+    --primary: 195 100% 66%; /* #42baea equivalent */
+    --primary-foreground: 210 25% 8%;
+    --primary-glow: 195 100% 75%; /* Lighter for glow effects */
+
+    /* Secondary - Muted Electric */
+    --secondary: 210 20% 15%; /* Dark surface */
+    --secondary-foreground: 195 80% 70%;
+
+    /* Muted - Subdued elements */
+    --muted: 210 15% 12%;
+    --muted-foreground: 195 30% 60%;
+
+    /* Accent - Neon highlights */
+    --accent: 195 100% 66%;
+    --accent-foreground: 210 25% 8%;
+    --accent-glow: 195 100% 80%;
+
+    /* Status Colors */
+    --destructive: 0 85% 60%; /* Neon red */
+    --destructive-foreground: 210 25% 8%;
+    --success: 120 85% 60%; /* Neon green */
+    --success-foreground: 210 25% 8%;
+    --warning: 45 95% 60%; /* Neon yellow */
+    --warning-foreground: 210 25% 8%;
+
+    /* Interface Elements */
+    --border: 195 30% 25%; /* Subtle cyan border */
+    --input: 210 20% 13%; /* Input background */
+    --ring: 195 100% 66%; /* Focus ring matches primary */
+
+    /* Gradients */
+    --gradient-primary: linear-gradient(135deg, hsl(var(--primary)), hsl(var(--primary-glow)));
+    --gradient-background: linear-gradient(180deg, hsl(var(--background)), hsl(210 20% 7%));
+    --gradient-card: linear-gradient(145deg, hsl(var(--card)), hsl(210 25% 13%));
+    --gradient-glow: radial-gradient(circle, hsl(var(--primary) / 0.3), transparent);
+
+    /* Shadows & Effects */
+    --shadow-neon: 0 0 20px hsl(var(--primary) / 0.5);
+    --shadow-glow: 0 0 40px hsl(var(--primary-glow) / 0.3);
+    --shadow-card: 0 8px 32px hsl(210 25% 5% / 0.8);
+    --shadow-terminal: inset 0 0 100px hsl(var(--primary) / 0.1);
+
+    /* Animations */
+    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-glow: box-shadow 0.3s ease-in-out;
+
+    --radius: 0.5rem;
+
+    --sidebar-background: 0 0% 98%;
+
+    --sidebar-foreground: 240 5.3% 26.1%;
+
+    --sidebar-primary: 240 5.9% 10%;
+
+    --sidebar-primary-foreground: 0 0% 98%;
+
+    --sidebar-accent: 240 4.8% 95.9%;
+
+    --sidebar-accent-foreground: 240 5.9% 10%;
+
+    --sidebar-border: 220 13% 91%;
+
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-mono;
+    background: var(--gradient-background);
+    min-height: 100vh;
+  }
+}
+
+@layer components {
+  /* Cyberpunk UI Components */
+  .cyber-panel {
+    @apply bg-card border border-border rounded-lg;
+    background: var(--gradient-card);
+    box-shadow: var(--shadow-card);
+    transition: var(--transition-smooth);
+  }
+  
+  .cyber-panel:hover {
+    box-shadow: var(--shadow-glow);
+  }
+  
+  .cyber-glow {
+    box-shadow: var(--shadow-neon);
+    transition: var(--transition-glow);
+  }
+  
+  .cyber-button {
+    @apply bg-primary text-primary-foreground px-4 py-2 rounded border border-primary/30;
+    background: var(--gradient-primary);
+    transition: var(--transition-smooth);
+  }
+  
+  .cyber-button:hover {
+    box-shadow: var(--shadow-neon);
+    transform: translateY(-1px);
+  }
+  
+  .terminal-glow {
+    background: var(--shadow-terminal);
+    border: 1px solid hsl(var(--primary) / 0.3);
+  }
+  
+  .status-online {
+    @apply text-success;
+    text-shadow: 0 0 10px hsl(var(--success) / 0.8);
+  }
+  
+  .status-offline {
+    @apply text-muted-foreground;
+  }
+  
+  .status-error {
+    @apply text-destructive;
+    text-shadow: 0 0 10px hsl(var(--destructive) / 0.8);
+  }
+  
+  .neon-text {
+    color: hsl(var(--primary));
+    text-shadow: 0 0 10px hsl(var(--primary) / 0.8);
+  }
+}
